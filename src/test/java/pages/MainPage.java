@@ -19,9 +19,7 @@ public class MainPage extends BasePage {
     private final By activeSection = By.xpath(".//div[contains(@class, 'tab_tab_type_current')]");
     private final By mainHeader = By.xpath(".//h1[text()='Соберите бургер']");
 
-    public MainPage(WebDriver driver) {
-        super(driver);
-    }
+    public MainPage(WebDriver driver) { super(driver); }
 
     @Step("Кликнуть на кнопку 'Войти в аккаунт'")
     public void clickLoginButton() {
@@ -64,7 +62,7 @@ public class MainPage extends BasePage {
         return driver.findElement(activeSection).getText();
     }
 
-    @Step("Проверить, что главная страница загружена (отображается заголовок)")
+    @Step("Проверить, что главная страница загружена")
     public boolean isMainPageDisplayed() {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(mainHeader)).isDisplayed();

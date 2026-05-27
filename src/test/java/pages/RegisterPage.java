@@ -14,9 +14,7 @@ public class RegisterPage extends BasePage {
     private final By errorMessage = By.xpath(".//p[@class='input__error text_type_main-default']");
     private final By loginLink = By.xpath(".//a[text()='Войти']");
 
-    public RegisterPage(WebDriver driver) {
-        super(driver);
-    }
+    public RegisterPage(WebDriver driver) { super(driver); }
 
     @Step("Ввести имя")
     public void setName(String name) {

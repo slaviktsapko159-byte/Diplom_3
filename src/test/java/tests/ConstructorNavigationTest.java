@@ -29,14 +29,16 @@ public class ConstructorNavigationTest {
 
     @Test
     @DisplayName("Переход к разделу «Булки»")
+    @Description("Проверяет, что при клике на раздел 'Булки' активным становится соответствующий таб.")
     public void bunSectionActiveTest() {
-        mainPage.clickSauceSection(); // переключаем на соусы
+        mainPage.clickSauceSection();
         mainPage.clickBunSection();
         assertEquals("Булки", mainPage.getActiveSectionText());
     }
 
     @Test
     @DisplayName("Переход к разделу «Соусы»")
+    @Description("Проверяет, что при клике на раздел 'Соусы' активным становится соответствующий таб.")
     public void sauceSectionActiveTest() {
         mainPage.clickSauceSection();
         assertEquals("Соусы", mainPage.getActiveSectionText());
@@ -44,6 +46,7 @@ public class ConstructorNavigationTest {
 
     @Test
     @DisplayName("Переход к разделу «Начинки»")
+    @Description("Проверяет, что при клике на раздел 'Начинки' активным становится соответствующий таб.")
     public void fillingSectionActiveTest() {
         mainPage.clickFillingSection();
         assertEquals("Начинки", mainPage.getActiveSectionText());

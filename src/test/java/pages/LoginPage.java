@@ -13,9 +13,7 @@ public class LoginPage extends BasePage {
     private final By registerLink = By.xpath(".//a[text()='Зарегистрироваться']");
     private final By forgotPasswordLink = By.xpath(".//a[text()='Восстановить пароль']");
 
-    public LoginPage(WebDriver driver) {
-        super(driver);
-    }
+    public LoginPage(WebDriver driver) { super(driver); }
 
     @Step("Ввести email")
     public void setEmail(String email) {
@@ -49,7 +47,7 @@ public class LoginPage extends BasePage {
         wait.until(ExpectedConditions.elementToBeClickable(forgotPasswordLink)).click();
     }
 
-    @Step("Проверить, что открыта страница логина")
+    @Step("Проверить, что открыта страница логина (кнопка 'Войти' видна)")
     public boolean isLoginPageDisplayed() {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(loginButton)).isDisplayed();

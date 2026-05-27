@@ -6,6 +6,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 public class WebDriverFactory {
+
     private static final String BROWSER = System.getProperty("browser", "chrome");
     private static final String YANDEX_DRIVER_PATH = "C:\\WebDriver\\yandexdriver.exe";
     private static final String YANDEX_BINARY_PATH = "C:\\Program Files\\Yandex\\YandexBrowser\\Application\\browser.exe";

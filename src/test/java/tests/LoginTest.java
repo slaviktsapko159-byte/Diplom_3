@@ -16,7 +16,6 @@ import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.Assert.assertTrue;
 
 public class LoginTest {
-
     private WebDriver driver;
     private MainPage mainPage;
     private LoginPage loginPage;
@@ -39,7 +38,7 @@ public class LoginTest {
         user = UserGenerator.getRandomUser();
         var createResponse = userClient.createUser(user);
         if (createResponse.statusCode() != SC_OK) {
-            throw new RuntimeException("Не удалось создать пользователя через API: " + createResponse.body().asString());
+            throw new RuntimeException("Не удалось создать пользователя через API");
         }
         var loginResponse = userClient.loginUser(user);
         accessToken = loginResponse.then().extract().path("accessToken");
@@ -53,7 +52,7 @@ public class LoginTest {
 
     @Test
     @DisplayName("Вход через кнопку «Войти в аккаунт» на главной")
-    @Description("Проверка входа с главной страницы")
+    @Description("Проверяет, что пользователь может войти, нажав кнопку 'Войти в аккаунт' на главной странице.")
     public void loginByMainButtonTest() {
         mainPage.clickLoginButton();
         loginPage.login(user.getEmail(), user.getPassword());
@@ -62,7 +61,7 @@ public class LoginTest {
 
     @Test
     @DisplayName("Вход через кнопку «Личный кабинет»")
-    @Description("Проверка входа через личный кабинет")
+    @Description("Проверяет, что пользователь может войти через кнопку 'Личный кабинет' в шапке.")
     public void loginByPersonalAccountTest() {
         mainPage.clickPersonalAccount();
         loginPage.login(user.getEmail(), user.getPassword());
@@ -71,7 +70,7 @@ public class LoginTest {
 
     @Test
     @DisplayName("Вход через форму регистрации")
-    @Description("Проверка входа через ссылку на странице регистрации")
+    @Description("Проверяет, что пользователь может войти, перейдя по ссылке 'Войти' на странице регистрации.")
     public void loginByRegisterLinkTest() {
         driver.get("https://stellarburgers.education-services.ru/register");
         registerPage.clickLoginLink();
@@ -81,7 +80,7 @@ public class LoginTest {
 
     @Test
     @DisplayName("Вход через форму восстановления пароля")
-    @Description("Проверка входа через ссылку на странице восстановления пароля")
+    @Description("Проверяет, что пользователь может войти, перейдя по ссылке 'Войти' на странице восстановления пароля.")
     public void loginByForgotPasswordLinkTest() {
         driver.get("https://stellarburgers.education-services.ru/forgot-password");
         forgotPasswordPage.clickLoginLink();

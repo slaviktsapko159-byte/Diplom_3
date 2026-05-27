@@ -9,9 +9,7 @@ public class ForgotPasswordPage extends BasePage {
 
     private final By loginLink = By.xpath(".//a[text()='Войти']");
 
-    public ForgotPasswordPage(WebDriver driver) {
-        super(driver);
-    }
+    public ForgotPasswordPage(WebDriver driver) { super(driver); }
 
     @Step("Кликнуть на ссылку 'Войти'")
     public void clickLoginLink() {

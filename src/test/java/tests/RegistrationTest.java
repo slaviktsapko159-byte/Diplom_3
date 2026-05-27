@@ -7,6 +7,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.openqa.selenium.WebDriver;
 import ru.yandex.praktikum.api.clients.UserClient;
+import ru.yandex.praktikum.api.generators.UserGenerator;
 import ru.yandex.praktikum.api.models.UserModel;
 import ru.yandex.praktikum.drivers.WebDriverFactory;
 import ru.yandex.praktikum.pages.LoginPage;
@@ -14,7 +15,6 @@ import ru.yandex.praktikum.pages.MainPage;
 import ru.yandex.praktikum.pages.RegisterPage;
 
 import static org.apache.http.HttpStatus.SC_OK;
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 public class RegistrationTest {
@@ -51,7 +51,7 @@ public class RegistrationTest {
 
     @Test
     @DisplayName("Успешная регистрация")
-    @Description("Регистрация нового пользователя через UI, проверка через API и UI страницы логина")
+    @Description("Регистрация нового пользователя через UI с валидными данными. После регистрации проверяется через API, что пользователь создан, и отображается страница логина.")
     public void successfulRegistrationTest() {
         String email = "test" + System.currentTimeMillis() + "@yandex.ru";
         String password = "123456";
@@ -66,14 +66,15 @@ public class RegistrationTest {
         // 1. Проверяем через API, что пользователь создан
         UserModel tempUser = new UserModel(email, password, null);
         var loginResponse = userClient.loginUser(tempUser);
-        assertEquals("Пользователь не был создан", SC_OK, loginResponse.statusCode());
+        assertTrue("Пользователь не был создан", loginResponse.statusCode() == SC_OK);
 
-        // 2. Проверяем, что UI перешёл на страницу логина (кнопка "Войти" видна)
+        // 2. Проверяем, что после регистрации открыта страница логина
         assertTrue("После регистрации не открыта страница логина", loginPage.isLoginPageDisplayed());
     }
 
     @Test
-    @DisplayName("Ошибка для некорректного пароля (менее 6 символов)")
+    @DisplayName("Ошибка для некорректного пароля (<6 символов)")
+    @Description("При регистрации с паролем менее 6 символов появляется сообщение об ошибке 'Некорректный пароль'.")
     public void shortPasswordErrorTest() {
         String email = "test" + System.currentTimeMillis() + "@yandex.ru";
         String password = "12345";
